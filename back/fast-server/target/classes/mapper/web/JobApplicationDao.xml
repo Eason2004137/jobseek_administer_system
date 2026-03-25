@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="net.web.web.dao.JobApplicationDao">
+
+
+    <resultMap type="net.web.web.entity.JobApplicationEntity" id="jobApplicationMap">
+        <result property="id" column="id"/>
+        <result property="jobId" column="job_id"/>
+        <result property="resumeId" column="resume_id"/>
+        <result property="applicantId" column="applicant_id"/>
+        <result property="applicationTime" column="application_time"/>
+        <result property="applicationStatus" column="application_status"/>
+        <result property="coverLetter" column="cover_letter"/>
+    </resultMap>
+
+
+
+    <select id="selectPageList" resultType="net.web.web.vo.JobApplicationVO">
+        select
+            t1.`id`,
+            t1.`job_id`,
+            t1.`resume_id`,
+            t1.`applicant_id`,
+            t1.`application_time`,
+            t1.`application_status`,
+            t1.`cover_letter`
+        from job_application t1
+         <where>
+            <if test="vo.jobId != null">
+                and t1.job_id = #{vo.jobId}
+            </if>
+            <if test="vo.resumeId != null">
+                and t1.resume_id = #{vo.resumeId}
+            </if>
+            <if test="vo.applicantId != null">
+                and t1.applicant_id = #{vo.applicantId}
+            </if>
+            <if test="vo.applicationStatus != null">
+                and t1.application_status = #{vo.applicationStatus}
+            </if>
+            <if test="vo.coverLetter != null and vo.coverLetter != ''">
+                 and t1.cover_letter like concat('%', #{vo.coverLetter}, '%')
+            </if>
+        </where>
+    </select>
+</mapper>

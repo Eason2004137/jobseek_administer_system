@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="net.web.web.dao.JobPostingDao">
+
+
+    <resultMap type="net.web.web.entity.JobPostingEntity" id="jobPostingMap">
+        <result property="id" column="id"/>
+        <result property="companyId" column="company_id"/>
+        <result property="jobTitle" column="job_title"/>
+        <result property="jobDescription" column="job_description"/>
+        <result property="requirements" column="requirements"/>
+        <result property="salaryRange" column="salary_range"/>
+        <result property="workLocation" column="work_location"/>
+        <result property="status" column="status"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+
+
+    <select id="selectPageList" resultType="net.web.web.vo.JobPostingVO">
+        select
+            t1.`id`,
+            t1.`company_id`,
+            t1.`job_title`,
+            t1.`job_description`,
+            t1.`requirements`,
+            t1.`salary_range`,
+            t1.`work_location`,
+            t1.`status`,
+            t1.`create_time`,
+            t1.`update_time`
+        from job_posting t1
+         <where>
+            <if test="vo.companyId != null">
+                and t1.company_id = #{vo.companyId}
+            </if>
+            <if test="vo.jobTitle != null and vo.jobTitle != ''">
+                 and t1.job_title like concat('%', #{vo.jobTitle}, '%')
+            </if>
+            <if test="vo.jobDescription != null and vo.jobDescription != ''">
+                 and t1.job_description like concat('%', #{vo.jobDescription}, '%')
+            </if>
+            <if test="vo.requirements != null and vo.requirements != ''">
+                 and t1.requirements like concat('%', #{vo.requirements}, '%')
+            </if>
+            <if test="vo.salaryRange != null and vo.salaryRange != ''">
+                 and t1.salary_range like concat('%', #{vo.salaryRange}, '%')
+            </if>
+            <if test="vo.workLocation != null and vo.workLocation != ''">
+                 and t1.work_location like concat('%', #{vo.workLocation}, '%')
+            </if>
+            <if test="vo.status != null">
+                and t1.status = #{vo.status}
+            </if>
+        </where>
+    </select>
+</mapper>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="net.web.web.dao.CompanyProfileDao">
+
+
+    <resultMap type="net.web.web.entity.CompanyProfileEntity" id="companyProfileMap">
+        <result property="id" column="id"/>
+        <result property="userId" column="user_id"/>
+        <result property="companyName" column="company_name"/>
+        <result property="companyDescription" column="company_description"/>
+        <result property="industry" column="industry"/>
+        <result property="companySize" column="company_size"/>
+        <result property="companyLogo" column="company_logo"/>
+        <result property="contactPerson" column="contact_person"/>
+        <result property="contactPhone" column="contact_phone"/>
+        <result property="companyAddress" column="company_address"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+
+
+    <select id="selectPageList" resultType="net.web.web.vo.CompanyProfileVO">
+        select
+            t1.`id`,
+            t1.`user_id`,
+            t1.`company_name`,
+            t1.`company_description`,
+            t1.`industry`,
+            t1.`company_size`,
+            t1.`company_logo`,
+            t1.`contact_person`,
+            t1.`contact_phone`,
+            t1.`company_address`,
+            t1.`create_time`,
+            t1.`update_time`
+        from company_profile t1
+         <where>
+            <if test="vo.userId != null">
+                and t1.user_id = #{vo.userId}
+            </if>
+            <if test="vo.companyName != null and vo.companyName != ''">
+                 and t1.company_name like concat('%', #{vo.companyName}, '%')
+            </if>
+            <if test="vo.companyDescription != null and vo.companyDescription != ''">
+                 and t1.company_description like concat('%', #{vo.companyDescription}, '%')
+            </if>
+            <if test="vo.industry != null and vo.industry != ''">
+                 and t1.industry like concat('%', #{vo.industry}, '%')
+            </if>
+            <if test="vo.companySize != null and vo.companySize != ''">
+                 and t1.company_size like concat('%', #{vo.companySize}, '%')
+            </if>
+            <if test="vo.companyLogo != null and vo.companyLogo != ''">
+                 and t1.company_logo like concat('%', #{vo.companyLogo}, '%')
+            </if>
+            <if test="vo.contactPerson != null and vo.contactPerson != ''">
+                 and t1.contact_person like concat('%', #{vo.contactPerson}, '%')
+            </if>
+            <if test="vo.contactPhone != null and vo.contactPhone != ''">
+                 and t1.contact_phone like concat('%', #{vo.contactPhone}, '%')
+            </if>
+            <if test="vo.companyAddress != null and vo.companyAddress != ''">
+                 and t1.company_address like concat('%', #{vo.companyAddress}, '%')
+            </if>
+        </where>
+    </select>
+</mapper>

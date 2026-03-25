@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="net.web.web.dao.InterviewNoticeDao">
+
+
+    <resultMap type="net.web.web.entity.InterviewNoticeEntity" id="interviewNoticeMap">
+        <result property="id" column="id"/>
+        <result property="applicationId" column="application_id"/>
+        <result property="interviewTime" column="interview_time"/>
+        <result property="interviewLocation" column="interview_location"/>
+        <result property="interviewerName" column="interviewer_name"/>
+        <result property="interviewerContact" column="interviewer_contact"/>
+        <result property="noticeStatus" column="notice_status"/>
+        <result property="noticeContent" column="notice_content"/>
+        <result property="createTime" column="create_time"/>
+    </resultMap>
+
+
+
+    <select id="selectPageList" resultType="net.web.web.vo.InterviewNoticeVO">
+        select
+            t1.`id`,
+            t1.`application_id`,
+            t1.`interview_time`,
+            t1.`interview_location`,
+            t1.`interviewer_name`,
+            t1.`interviewer_contact`,
+            t1.`notice_status`,
+            t1.`notice_content`,
+            t1.`create_time`
+        from interview_notice t1
+         <where>
+            <if test="vo.applicationId != null">
+                and t1.application_id = #{vo.applicationId}
+            </if>
+            <if test="vo.interviewLocation != null and vo.interviewLocation != ''">
+                 and t1.interview_location like concat('%', #{vo.interviewLocation}, '%')
+            </if>
+            <if test="vo.interviewerName != null and vo.interviewerName != ''">
+                 and t1.interviewer_name like concat('%', #{vo.interviewerName}, '%')
+            </if>
+            <if test="vo.interviewerContact != null and vo.interviewerContact != ''">
+                 and t1.interviewer_contact like concat('%', #{vo.interviewerContact}, '%')
+            </if>
+            <if test="vo.noticeStatus != null">
+                and t1.notice_status = #{vo.noticeStatus}
+            </if>
+            <if test="vo.noticeContent != null and vo.noticeContent != ''">
+                 and t1.notice_content like concat('%', #{vo.noticeContent}, '%')
+            </if>
+        </where>
+    </select>
+</mapper>

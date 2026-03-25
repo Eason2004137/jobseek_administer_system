@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="net.web.web.dao.ResumeDao">
+
+
+    <resultMap type="net.web.web.entity.ResumeEntity" id="resumeMap">
+        <result property="id" column="id"/>
+        <result property="userId" column="user_id"/>
+        <result property="personalSummary" column="personal_summary"/>
+        <result property="educationBackground" column="education_background"/>
+        <result property="workExperience" column="work_experience"/>
+        <result property="skills" column="skills"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+
+
+    <select id="selectPageList" resultType="net.web.web.vo.ResumeVO">
+        select
+            t1.`id`,
+            t1.`user_id`,
+            t1.`personal_summary`,
+            t1.`education_background`,
+            t1.`work_experience`,
+            t1.`skills`,
+            t1.`create_time`,
+            t1.`update_time`
+        from resume t1
+         <where>
+            <if test="vo.userId != null">
+                and t1.user_id = #{vo.userId}
+            </if>
+            <if test="vo.personalSummary != null and vo.personalSummary != ''">
+                 and t1.personal_summary like concat('%', #{vo.personalSummary}, '%')
+            </if>
+            <if test="vo.educationBackground != null and vo.educationBackground != ''">
+                 and t1.education_background like concat('%', #{vo.educationBackground}, '%')
+            </if>
+            <if test="vo.workExperience != null and vo.workExperience != ''">
+                 and t1.work_experience like concat('%', #{vo.workExperience}, '%')
+            </if>
+            <if test="vo.skills != null and vo.skills != ''">
+                 and t1.skills like concat('%', #{vo.skills}, '%')
+            </if>
+        </where>
+    </select>
+</mapper>
